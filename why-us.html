@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Choose FiberNet - Premium Broadband</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        // Make sure loader is visible
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) {
+            console.error('Hamburger or navMenu not found');
+            return;
+        }
+        
+        // Toggle menu
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking links
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close when clicking mobile button
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        // Close when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="plans.html">Plans</a>
+        <a href="features.html">Features</a>
+        <a href="why-us.html" class="active">Why Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#contact">Contact</a>
+        <button class="mobile-btn" onclick="window.location.href='login.html'">Get Connection</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn" onclick="window.location.href='login.html'">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- Page Hero -->
+<section class="about-hero">
+    <div class="hero-content">
+        <h1>Why Choose FiberNet</h1>
+        <p>Experience Premium Connectivity with Industry-Leading Benefits</p>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-us">
+    <div class="section-header">
+        <h2 class="section-title">What Makes Us Different</h2>
+        <p>Experience premium connectivity with industry-leading benefits</p>
+    </div>
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Lightning Fast Speeds</h3>
+            <p>Experience internet speeds up to 1 Gbps with zero lag and seamless streaming capabilities.</p>
+            <ul>
+                <li>✓ Up to 1 Gbps download speed</li>
+                <li>✓ Ultra-low latency</li>
+                <li>✓ Consistent performance</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-infinite"></i>
+            </div>
+            <h3>Unlimited Data</h3>
+            <p>Browse, stream, and download without worrying about data caps or throttling.</p>
+            <ul>
+                <li>✓ No daily limits</li>
+                <li>✓ No speed reduction</li>
+                <li>✓ 24/7 access</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h3>24/7 Expert Support</h3>
+            <p>Our dedicated support team is always ready to help with any issues or queries.</p>
+            <ul>
+                <li>✓ Phone, chat & email support</li>
+                <li>✓ Instant issue resolution</li>
+                <li>✓ Multilingual assistance</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>Advanced Security</h3>
+            <p>Protect your data with military-grade encryption and advanced cybersecurity features.</p>
+            <ul>
+                <li>✓ DDoS protection</li>
+                <li>✓ Firewall protection</li>
+                <li>✓ Data encryption</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h3>Premium OTT Bundle</h3>
+            <p>Get access to Netflix, Prime Video, Disney+ Hotstar and 10+ more apps included.</p>
+            <ul>
+                <li>✓ Free streaming apps</li>
+                <li>✓ No additional charges</li>
+                <li>✓ Regular updates</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <h3>Easy Setup & Installation</h3>
+            <p>Get connected in just 24 hours with our hassle-free installation process.</p>
+            <ul>
+                <li>✓ Free installation</li>
+                <li>✓ Expert technicians</li>
+                <li>✓ Same-day activation</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Network Coverage Section -->
+<section class="coverage-section">
+    <div class="section-header">
+        <h2 class="section-title">Nationwide Coverage</h2>
+        <p>Serving premium fiber connectivity across major Indian cities</p>
+    </div>
+    <div class="coverage-container">
+        <div class="coverage-stats">
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Cities Covered</p>
+            </div>
+            <div class="stat-box">
+                <h3>2M+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-box">
+                <h3>99.9%</h3>
+                <p>Network Uptime</p>
+            </div>
+            <div class="stat-box">
+                <h3>24/7</h3>
+                <p>Support Available</p>
+            </div>
+        </div>
+        <div class="cities-grid">
+            <h3>Available in:</h3>
+            <div class="cities-list">
+                <span class="city-badge">Mumbai</span>
+                <span class="city-badge">Delhi</span>
+                <span class="city-badge">Bangalore</span>
+                <span class="city-badge">Chennai</span>
+                <span class="city-badge">Hyderabad</span>
+                <span class="city-badge">Pune</span>
+                <span class="city-badge">Ahmedabad</span>
+                <span class="city-badge">Kolkata</span>
+                <span class="city-badge">Indore</span>
+                <span class="city-badge">Surat</span>
+                <span class="city-badge">Jaipur</span>
+                <span class="city-badge">Lucknow</span>
+                <span class="city-badge">Coimbatore</span>
+                <span class="city-badge">Kochi</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison Section -->
+<section class="speed-comparison">
+    <div class="section-header">
+        <h2 class="section-title">FiberNet vs Other ISPs</h2>
+        <p>See why we're the best choice for your internet needs</p>
+    </div>
+    <div class="comparison-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>FiberNet <span class="badge-best">Best</span></th>
+                    <th>Competitor A</th>
+                    <th>Competitor B</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Max Speed</strong></td>
+                    <td>1 Gbps</td>
+                    <td>100 Mbps</td>
+                    <td>300 Mbps</td>
+                </tr>
+                <tr>
+                    <td><strong>Unlimited Data</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>OTT Apps Included</strong></td>
+                    <td>15+ Apps</td>
+                    <td>None</td>
+                    <td>5 Apps</td>
+                </tr>
+                <tr>
+                    <td><strong>Network Uptime</strong></td>
+                    <td>99.9%</td>
+                    <td>99.5%</td>
+                    <td>98.8%</td>
+                </tr>
+                <tr>
+                    <td><strong>Free Installation</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>24/7 Support</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Free Router</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Average Price</strong></td>
+                    <td>₹799/month</td>
+                    <td>₹1299/month</td>
+                    <td>₹999/month</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="about-cta">
+    <div class="cta-content">
+        <h2>Join Millions of Satisfied Customers</h2>
+        <p>Experience the FiberNet difference today</p>
+        <div class="cta-buttons">
+            <button class="cta-btn primary" onclick="window.location.href='plans.html'">View Plans</button>
+            <button class="cta-btn secondary" onclick="window.location.href='index.html#contact'">Contact Us</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Logo Section -->
+        <div class="footer-brand">
+           <a href="index.html" class="logo">
+                <img src="logo.webp" alt="FiberNet Logo">
+            </a>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <button class="footer-btn primary">
+                New Connection
+            </button>
+            <div class="footer-actions">
+                <button>Pay Bill</button>
+                <button>Login</button>
+            </div>
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+            <a href="#">Plans in Bengaluru</a>
+            <a href="#">Plans in Chennai</a>
+            <a href="#">Plans in Hyderabad</a>
+            <a href="#">Plans in Delhi</a>
+            <a href="#">Plans in Coimbatore</a>
+            <a href="#">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+            <a href="#">WiFi in Bengaluru</a>
+            <a href="#">WiFi in Chennai</a>
+            <a href="#">WiFi in Hyderabad</a>
+            <a href="#">WiFi in Delhi</a>
+            <a href="#">WiFi in Mumbai</a>
+            <a href="#">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Investors</a>
+            <a href="#">Awards</a>
+            <a href="#">Media Center</a>
+            <a href="#">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+            <a href="#">Chat Support</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Sitemap</a>
+            <a href="#">Refer a Friend</a>
+            <a href="#">Help Center</a>
+            <a href="#">Service Quality</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="FiberNet - Ultra Premium Fiber Internet with blazing fast speeds and 24/7 support">
+    <meta name="theme-color" content="#e60000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FiberNet">
+    <title>FiberNet - Ultra Premium Fiber Internet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        // Make sure loader is visible
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) {
+            console.error('Hamburger or navMenu not found');
+            return;
+        }
+        
+        // Toggle menu
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking links
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close when clicking mobile button
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        // Close when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="active">Home</a>
+        <a href="plans.html">Plans</a>
+        <a href="features.html">Features</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+       <button class="mobile-btn" onclick="window.location.href='login.html'">
+    Get Connection
+</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn" onclick="window.location.href='login.html'">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="offer-badge animate-float">
+            ⚡ India's Fastest Fiber Broadband
+        </span>
+        <h1 class="hero-title">
+            SMART FIBER INTERNET
+            <br>
+            FOR EVERY ROOM
+        </h1>
+        <div class="plan-box">
+            <div class="plan-left">Plans Starting</div>
+            <div class="plan-right">₹499<span>/month</span></div>
+        </div>
+        <button class="hero-btn pulse-button" onclick="window.location.href='404.html'">
+    GET CONNECTION NOW
+</button>
+        <p class="hero-subtext">Unlimited Data • OTT Apps • Free Installation • 24/7 Support</p>
+    </div>
+    <div class="hero-image">
+        <div class="floating-card card-1">
+            <i class="fas fa-wifi"></i>
+            <span>Ultra Fast</span>
+        </div>
+        <div class="floating-card card-2">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure</span>
+        </div>
+        <img src="png.webp" alt="WiFi Signal">
+    </div>
+</section>
+
+
+<!-- OTT Premium Section -->
+<section class="ott-premium">
+    <div class="ott-header">
+        <span class="ott-badge">🎬 PREMIUM ENTERTAINMENT</span>
+        <h2>Get Premium OTT Apps Included</h2>
+        <p>Stream unlimited content with zero buffering</p>
+    </div>
+    <div class="ott-grid">
+        <div class="ott-card netflix">
+            <img src="png4.webp" alt="Netflix">
+            <p>Unlimited Movies & Shows</p>
+        </div>
+        <div class="ott-card prime">
+            <img src="png7.webp" alt="Prime Video">
+            <p>Exclusive Content</p>
+        </div>
+        <div class="ott-card hotstar">
+            <img src="png2.webp" alt="Hotstar">
+            <p>Live Sports & Events</p>
+        </div>
+        <div class="ott-card sony">
+            <img src="png3.webp" alt="Sony LIV">
+            <p>Premium Shows</p>
+        </div>
+        <div class="ott-card zee">
+            <img src="png5.webp" alt="ZEE5">
+            <p>Originals & Movies</p>
+        </div>
+        <div class="ott-card more">
+            <span>+10 More Apps</span>
+            <p>All included free</p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials" id="testimonials">
+    <div class="section-header">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p>Join thousands of satisfied customers enjoying premium fiber connectivity</p>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Best internet connection I've ever had! The speed is incredible and customer service is top-notch. Highly recommended!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">
+                    <img src="png9.webp" alt="User">
+                </div>
+                <div class="author-info">
+                    <h4>Rajesh Kumar</h4>
+                    <span>Mumbai, India</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Switched to FiberNet 6 months ago and never looked back. Unlimited data with OTT apps included is a game changer!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">
+                    <img src="png8.webp" alt="User">
+                </div>
+                <div class="author-info">
+                    <h4>Priya Sharma</h4>
+                    <span>Bangalore, India</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Perfect for gaming and streaming 4K content. No lag, no buffering, just pure speed. Worth every penny!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">
+                    <img src="png10.webp" alt="User">
+                </div>
+                <div class="author-info">
+                    <h4>Arjun Singh</h4>
+                    <span>Delhi, India</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Great speeds and the support team is extremely responsive. Had an issue and it was resolved within hours. Exceptional service!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">
+                    <img src="png11.webp" alt="User">
+                </div>
+                <div class="author-info">
+                    <h4>Neha Patel</h4>
+                    <span>Pune, India</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Unmatched speed and reliability. My work-from-home setup runs flawlessly. Finally, no more video call drops!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">
+                    <img src="png12.webp" alt="User">
+                </div>
+                <div class="author-info">
+                    <h4>Vikram Desai</h4>
+                    <span>Hyderabad, India</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Amazing experience from registration to installation. The whole process was smooth and the router setup is incredibly easy!"</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">
+                    <img src="png13.webp" alt="User">
+                </div>
+                <div class="author-info">
+                    <h4>Anjali Verma</h4>
+                    <span>Ahmedabad, India</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Success Modal -->
+<div class="modal" id="successModal">
+    <div class="modal-content success-modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="modal-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Success!</h3>
+        <p id="successMessage">Your message has been sent successfully. We'll get back to you soon!</p>
+        <button class="modal-btn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<!-- Plan Selection Modal -->
+<div class="modal" id="planModal">
+    <div class="modal-content plan-modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <h3>Selected Plan</h3>
+        <p id="planModalText"></p>
+        <form id="planForm" onsubmit="submitPlanForm(event)">
+            <input type="text" placeholder="Your Name" required class="form-input">
+            <input type="email" placeholder="Email Address" required class="form-input">
+            <input type="tel" placeholder="Phone Number" required class="form-input">
+            <button type="submit" class="modal-btn">Confirm Plan</button>
+        </form>
+    </div>
+</div>
+
+
+</section>
+<section class="recommend-section">
+
+    <div class="section-header">
+        <h2>Recommended For You</h2>
+        <p>Discover our most popular broadband plans and services.</p>
+    </div>
+
+    <div class="recommend-grid">
+
+        <div class="recommend-card">
+            <div class="card-image">
+                <img src="download (10).webp" alt="">
+            </div>
+
+            <div class="card-content">
+                <span>FIBER</span>
+
+                <h3>Enjoy Unlimited Wi-Fi at ₹999</h3>
+
+                <p>
+                    Up to 100 Mbps speed, unlimited calls &
+                    OTT apps included.
+                </p>
+
+                <a href="404.html" class="card-btn">
+                    Explore Plan
+                </a>
+            </div>
+        </div>
+
+        <div class="recommend-card">
+            <div class="card-image">
+                <img src="download (9).webp" alt="">
+            </div>
+
+            <div class="card-content">
+                <span>POSTPAID ADVANTAGE</span>
+
+                <h3>Faster Speeds, Just For You</h3>
+
+                <p>
+                    Experience blazing-fast internet with
+                    unlimited data plans.
+                </p>
+
+                <a href="404.html" class="card-btn">
+                    Learn More
+                </a>
+            </div>
+        </div>
+
+        <div class="recommend-card">
+            <div class="card-image">
+                <img src="download (12).webp" alt="">
+            </div>
+
+            <div class="card-content">
+                <span>PREPAID</span>
+
+                <h3>Enjoy High-Speed Seamless Network</h3>
+
+                <p>
+                    Quick activation, home delivery &
+                    uninterrupted connectivity.
+                </p>
+
+                <a href="404.html" class="card-btn">
+                    Get Started
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="plan-finder">
+
+    <div class="section-title">
+        <h2>Find The Best Wi-Fi Plan For You</h2>
+        <p>Answer a few quick questions and get your perfect broadband plan.</p>
+    </div>
+
+    <div class="finder-grid">
+
+        <!-- Step 1 -->
+
+        <div class="finder-card">
+
+            <span class="step">STEP 1 OF 2</span>
+
+            <h3>
+                How many devices are you looking to connect?
+            </h3>
+
+            <p>Laptops, TVs, Mobiles & Smart Devices</p>
+
+            <div class="option active">1 - 5 Devices</div>
+            <div class="option">6 - 10 Devices</div>
+            <div class="option">10+ Devices</div>
+
+        </div>
+
+        <!-- Step 2 -->
+
+        <div class="finder-card">
+
+            <span class="step">STEP 2 OF 2</span>
+
+            <h3>
+                What do you plan to use the connection for?
+            </h3>
+
+            <p>Select all that apply</p>
+
+            <div class="tag active">
+                General Browsing
+            </div>
+
+            <div class="tag active">
+                Gaming
+            </div>
+
+            <div class="tag">
+                Netflix & OTT
+            </div>
+
+            <div class="tag">
+                Work From Home
+            </div>
+
+        </div>
+
+        <!-- Result -->
+
+        <div class="result-card">
+
+            <div class="wifi-icon">
+                📶
+            </div>
+
+            <h3>The Best Plan For You</h3>
+
+            <h1>100 Mbps</h1>
+
+            <span>₹799/month</span>
+
+            <button>
+                GET STARTED
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>1 Gbps Speed</h3>
+        <p>Ultra-fast downloads and seamless streaming.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Unlimited Data</h3>
+        <p>No daily limits. Browse freely.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>24/7 Support</h3>
+        <p>Always available when you need help.</p>
+    </div>
+</section>
+
+<section class="plans-section">
+
+    <div class="section-title">
+        <h2>Choose Your Perfect Plan</h2>
+        <p>Lightning-fast internet with unlimited data and OTT benefits.</p>
+    </div>
+
+    <div class="plans-grid">
+
+        <!-- Plan 1 -->
+
+        <div class="plan-card">
+
+            <span class="plan-tag">POPULAR</span>
+
+            <h3>Basic Fiber</h3>
+
+            <div class="price">
+                ₹499
+                <span>/month</span>
+            </div>
+
+            <ul>
+                <li>✓ 50 Mbps Speed</li>
+                <li>✓ Unlimited Data</li>
+                <li>✓ Free Router</li>
+                <li>✓ 24/7 Support</li>
+            </ul>
+
+            <button onclick="window.location.href='404.html'">Choose Plan</button>
+
+        </div>
+
+        <!-- Plan 2 -->
+
+        <div class="plan-card featured">
+
+            <span class="plan-tag">BEST VALUE</span>
+
+            <h3>Premium Fiber</h3>
+
+            <div class="price">
+                ₹799
+                <span>/month</span>
+            </div>
+
+            <ul>
+                <li>✓ 100 Mbps Speed</li>
+                <li>✓ Unlimited Data</li>
+                <li>✓ OTT Apps Included</li>
+                <li>✓ Free Installation</li>
+            </ul>
+
+            <button onclick="window.location.href='404.html'">Choose Plan</button>
+
+        </div>
+
+        <!-- Plan 3 -->
+
+        <div class="plan-card">
+
+            <span class="plan-tag">ULTRA</span>
+
+            <h3>Gaming Fiber</h3>
+
+            <div class="price">
+                ₹1499
+                <span>/month</span>
+            </div>
+
+            <ul>
+                <li>✓ 300 Mbps Speed</li>
+                <li>✓ Unlimited Data</li>
+                <li>✓ Netflix + Prime</li>
+                <li>✓ Priority Support</li>
+            </ul>
+
+            <button onclick="window.location.href='404.html'">Choose Plan</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-container">
+
+        <div class="contact-image">
+            <img src="download (13).webp" alt="Customer Support">
+            <div class="image-overlay"></div>
+        </div>
+
+        <div class="contact-content">
+
+            <span class="contact-tag">
+                <i class="fas fa-headset"></i> 24/7 SUPPORT
+            </span>
+
+            <h2>
+                Get Connected With
+                <span>FiberNet</span>
+            </h2>
+
+            <p>
+                Need a new broadband connection or technical support?
+                Our experts are available anytime to assist you with premium service.
+            </p>
+
+            <div class="contact-info">
+
+                <div class="info-box">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>1800-123-4567</p>
+                        <span class="availability">Available 24/7</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p>support@fibernet.com</p>
+                        <span class="availability">Response in 2 hours</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <i class="fas fa-comments"></i>
+                    <div>
+                        <h4>Live Chat</h4>
+                        <p>Chat with agents</p>
+                        <span class="availability">Instant support</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+
+                <div class="form-group">
+                    <input
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                    class="form-input">
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-group">
+                    <input
+                    type="email"
+                    placeholder="Email Address"
+                    required
+                    class="form-input">
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-group">
+                    <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    required
+                    class="form-input">
+                    <span class="input-focus"></span>
+                </div>
+
+                <div class="form-group">
+                    <textarea
+                    placeholder="Your Message"
+                    required
+                    class="form-input"></textarea>
+                    <span class="input-focus"></span>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    <span class="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
+                    <span class="btn-loader" style="display:none;"><i class="fas fa-spinner fa-spin"></i></span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-us" id="why-us">
+    <div class="section-header">
+        <h2 class="section-title">Why Choose FiberNet</h2>
+        <p>Experience premium connectivity with industry-leading benefits</p>
+    </div>
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Lightning Fast Speeds</h3>
+            <p>Experience internet speeds up to 1 Gbps with zero lag and seamless streaming capabilities.</p>
+            <ul>
+                <li>✓ Up to 1 Gbps download speed</li>
+                <li>✓ Ultra-low latency</li>
+                <li>✓ Consistent performance</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-infinite"></i>
+            </div>
+            <h3>Unlimited Data</h3>
+            <p>Browse, stream, and download without worrying about data caps or throttling.</p>
+            <ul>
+                <li>✓ No daily limits</li>
+                <li>✓ No speed reduction</li>
+                <li>✓ 24/7 access</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h3>24/7 Expert Support</h3>
+            <p>Our dedicated support team is always ready to help with any issues or queries.</p>
+            <ul>
+                <li>✓ Phone, chat & email support</li>
+                <li>✓ Instant issue resolution</li>
+                <li>✓ Multilingual assistance</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>Advanced Security</h3>
+            <p>Protect your data with military-grade encryption and advanced cybersecurity features.</p>
+            <ul>
+                <li>✓ DDoS protection</li>
+                <li>✓ Firewall protection</li>
+                <li>✓ Data encryption</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h3>Premium OTT Bundle</h3>
+            <p>Get access to Netflix, Prime Video, Disney+ Hotstar and 10+ more apps included.</p>
+            <ul>
+                <li>✓ Free streaming apps</li>
+                <li>✓ No additional charges</li>
+                <li>✓ Regular updates</li>
+            </ul>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <h3>Easy Setup & Installation</h3>
+            <p>Get connected in just 24 hours with our hassle-free installation process.</p>
+            <ul>
+                <li>✓ Free installation</li>
+                <li>✓ Expert technicians</li>
+                <li>✓ Same-day activation</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Network Coverage Section -->
+<section class="coverage-section">
+    <div class="section-header">
+        <h2 class="section-title">Nationwide Coverage</h2>
+        <p>Serving premium fiber connectivity across major Indian cities</p>
+    </div>
+    <div class="coverage-container">
+        <div class="coverage-stats">
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Cities Covered</p>
+            </div>
+            <div class="stat-box">
+                <h3>2M+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-box">
+                <h3>99.9%</h3>
+                <p>Network Uptime</p>
+            </div>
+            <div class="stat-box">
+                <h3>24/7</h3>
+                <p>Support Available</p>
+            </div>
+        </div>
+        <div class="cities-grid">
+            <h3>Available in:</h3>
+            <div class="cities-list">
+                <span class="city-badge">Mumbai</span>
+                <span class="city-badge">Delhi</span>
+                <span class="city-badge">Bangalore</span>
+                <span class="city-badge">Chennai</span>
+                <span class="city-badge">Hyderabad</span>
+                <span class="city-badge">Pune</span>
+                <span class="city-badge">Ahmedabad</span>
+                <span class="city-badge">Kolkata</span>
+                <span class="city-badge">Indore</span>
+                <span class="city-badge">Surat</span>
+                <span class="city-badge">Jaipur</span>
+                <span class="city-badge">Lucknow</span>
+                <span class="city-badge">Coimbatore</span>
+                <span class="city-badge">Kochi</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Speed Comparison Section -->
+<section class="speed-comparison">
+    <div class="section-header">
+        <h2 class="section-title">FiberNet vs Other ISPs</h2>
+        <p>See why we're the best choice for your internet needs</p>
+    </div>
+    <div class="comparison-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>FiberNet <span class="badge-best">Best</span></th>
+                    <th>Competitor A</th>
+                    <th>Competitor B</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Max Speed</strong></td>
+                    <td>1 Gbps</td>
+                    <td>100 Mbps</td>
+                    <td>300 Mbps</td>
+                </tr>
+                <tr>
+                    <td><strong>Unlimited Data</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>OTT Apps Included</strong></td>
+                    <td>15+ Apps</td>
+                    <td>None</td>
+                    <td>5 Apps</td>
+                </tr>
+                <tr>
+                    <td><strong>Network Uptime</strong></td>
+                    <td>99.9%</td>
+                    <td>99.5%</td>
+                    <td>98.8%</td>
+                </tr>
+                <tr>
+                    <td><strong>Free Installation</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>24/7 Support</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Free Router</strong></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                    <td><i class="fas fa-times"></i></td>
+                    <td><i class="fas fa-check" style="color: #e60000;"></i></td>
+                </tr>
+                <tr>
+                    <td><strong>Average Price</strong></td>
+                    <td>₹799/month</td>
+                    <td>₹1299/month</td>
+                    <td>₹999/month</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+    <div class="section-header">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p>Everything you need to know about our high-speed fiber internet services.</p>
+    </div>
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>How long does it take to activate a new connection?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Most new FiberNet connections are activated within 24 hours. Our technical team will complete the installation, configure your router, and ensure everything is working perfectly before activation.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Do you provide free installation?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, installation is completely free for all eligible plans. There are no hidden setup charges, and our team handles the entire installation process at your location.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Can I change my internet plan later?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Absolutely. You can upgrade or downgrade your plan whenever needed. Upgrades are activated quickly, while downgrades are applied in the next billing cycle.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What internet speeds do you offer?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>We offer plans ranging from 100 Mbps to 1 Gbps, suitable for streaming, gaming, remote work, online learning, and smart home connectivity.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Is a Wi-Fi router included?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, a high-performance dual-band Wi-Fi router is included with selected plans to provide reliable coverage and fast wireless speeds throughout your home.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What should I do if my internet stops working?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>You can contact our 24/7 customer support team through phone, email, or live chat. Most issues are resolved remotely within a short time.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Are there any data limits?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>No. All our fiber plans come with unlimited data usage, allowing you to stream, download, work, and browse without worrying about data caps.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>How can I pay my monthly bill?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>You can pay through UPI, debit card, credit card, net banking, auto-pay, or our customer portal. Payments are secure and processed instantly.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Do you offer customer support 24/7?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, our dedicated support team is available 24/7 to assist with technical issues, billing inquiries, plan upgrades, and service requests.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Why should I choose FiberNet?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>FiberNet delivers ultra-fast speeds, low latency, unlimited data, reliable connectivity, free installation, and responsive customer support for a premium internet experience.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<script>
+document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+        const faqItem = button.parentElement;
+
+        faqItem.classList.toggle('active');
+    });
+});
+</script>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Logo Section -->
+        <div class="footer-brand">
+
+           <a href="index.html" class="logo">
+    <img src="logo.webp" alt="FiberNet Logo">
+                
+            </a>
+
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+                <a href="404.html"><i class="fab fa-instagram"></i></a>
+                <a href="404.html"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <button class="footer-btn primary" onclick="window.location.href='404.html'">
+    New Connection
+</button>
+
+            <div class="footer-actions">
+                <button onclick="window.location.href='404.html'">Pay Bill</button>
+                <button onclick="window.location.href='404.html'">Login</button>
+            </div>
+
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+
+            <a href="404.html">Plans in Bengaluru</a>
+            <a href="404.html">Plans in Chennai</a>
+            <a href="404.html">Plans in Hyderabad</a>
+            <a href="404.html">Plans in Delhi</a>
+            <a href="404.html">Plans in Coimbatore</a>
+            <a href="404.html">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+
+            <a href="404.html">WiFi in Bengaluru</a>
+            <a href="404.html">WiFi in Chennai</a>
+            <a href="404.html">WiFi in Hyderabad</a>
+            <a href="404.html">WiFi in Delhi</a>
+            <a href="404.html">WiFi in Mumbai</a>
+            <a href="404.html">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+
+            <a href="404.html">About Us</a>
+            <a href="404.html">Careers</a>
+            <a href="404.html">Investors</a>
+            <a href="404.html">Awards</a>
+            <a href="404.html">Media Center</a>
+            <a href="404.html">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+
+            <a href="404.html">Chat Support</a>
+            <a href="404.html">Contact Us</a>
+            <a href="404.html">Sitemap</a>
+            <a href="404.html">Refer a Friend</a>
+            <a href="404.html">Help Center</a>
+            <a href="404.html">Service Quality</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+

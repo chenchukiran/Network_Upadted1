@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - FiberNet Broadband</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        // Make sure loader is visible
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) {
+            console.error('Hamburger or navMenu not found');
+            return;
+        }
+        
+        // Toggle menu
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking links
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close when clicking mobile button
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        // Close when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="plans.html">Plans</a>
+        <a href="features.html" class="active">Features</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#contact">Contact</a>
+        <button class="mobile-btn" onclick="window.location.href='login.html'">Get Connection</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn" onclick="window.location.href='login.html'">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- Page Hero -->
+<section class="about-hero">
+    <div class="hero-content">
+        <h1>Our Features</h1>
+        <p>Experience Industry-Leading Technology and Performance</p>
+    </div>
+</section>
+
+<!-- Main Features Section -->
+<section class="features" style="padding: 80px 7%; background: linear-gradient(135deg, rgba(248,250,252,.98), rgba(248,250,252,.98)), url('https://images.unsplash.com/photo-1452587409286-f1f8c9c23f58?w=3840&q=90') center/cover;">
+    <div class="section-header">
+        <h2 class="section-title">Core Features</h2>
+        <p>What makes FiberNet the best choice</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 50px;">
+        <div class="feature-card" style="padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.08); transition: all 0.3s ease;">
+            <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #e60000, #ff5555); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-bolt" style="font-size: 32px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 24px; color: #1a1a1a; margin-bottom: 15px;">1 Gbps Speed</h3>
+            <p style="color: #666; line-height: 1.6; font-size: 15px;">Ultra-fast downloads and seamless streaming. Experience internet speeds up to 1 Gbps with zero lag, perfect for gaming, video conferencing, and 4K streaming.</p>
+        </div>
+
+        <div class="feature-card" style="padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.08); transition: all 0.3s ease;">
+            <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #e60000, #ff5555); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-infinity" style="font-size: 32px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 24px; color: #1a1a1a; margin-bottom: 15px;">Unlimited Data</h3>
+            <p style="color: #666; line-height: 1.6; font-size: 15px;">No daily limits. Browse freely 24/7 without worrying about data caps or speed throttling. Stream, download, and work as much as you need.</p>
+        </div>
+
+        <div class="feature-card" style="padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.08); transition: all 0.3s ease;">
+            <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #e60000, #ff5555); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-headset" style="font-size: 32px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 24px; color: #1a1a1a; margin-bottom: 15px;">24/7 Support</h3>
+            <p style="color: #666; line-height: 1.6; font-size: 15px;">Always available when you need help. Our dedicated support team is ready to assist via phone, chat, and email round the clock.</p>
+        </div>
+
+        <div class="feature-card" style="padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.08); transition: all 0.3s ease;">
+            <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #e60000, #ff5555); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-shield-alt" style="font-size: 32px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 24px; color: #1a1a1a; margin-bottom: 15px;">Advanced Security</h3>
+            <p style="color: #666; line-height: 1.6; font-size: 15px;">Military-grade encryption and advanced cybersecurity features protect your data. DDoS protection, firewall, and data encryption included.</p>
+        </div>
+
+        <div class="feature-card" style="padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.08); transition: all 0.3s ease;">
+            <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #e60000, #ff5555); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-film" style="font-size: 32px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 24px; color: #1a1a1a; margin-bottom: 15px;">Premium OTT Bundle</h3>
+            <p style="color: #666; line-height: 1.6; font-size: 15px;">Get access to 15+ streaming apps including Netflix, Prime Video, Disney+ Hotstar, and more. All included at no extra cost.</p>
+        </div>
+
+        <div class="feature-card" style="padding: 40px; background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,.08); transition: all 0.3s ease;">
+            <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #e60000, #ff5555); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-wifi" style="font-size: 32px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 24px; color: #1a1a1a; margin-bottom: 15px;">WiFi 6 Ready</h3>
+            <p style="color: #666; line-height: 1.6; font-size: 15px;">Latest WiFi 6 routers for faster, more reliable connections. Better range, faster speeds, and support for more devices simultaneously.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Technical Specifications -->
+<section style="padding: 80px 7%; background: #f8fafcf2;">
+    <div class="section-header">
+        <h2 class="section-title">Technical Specifications</h2>
+        <p>Complete technical details of our service</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; max-width: 1200px; margin-left: auto; margin-right: auto;">
+        <div>
+            <h3 style="color: #e60000; font-size: 20px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-tachometer-alt"></i> Speed & Performance
+            </h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Download Speed:</strong> Up to 1 Gbps</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Upload Speed:</strong> Up to 50 Mbps</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Network Latency:</strong> &lt;5ms (Ultra-low)</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Network Uptime:</strong> 99.9% SLA</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Packet Loss:</strong> &lt;0.1%</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div>
+            <h3 style="color: #e60000; font-size: 20px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-server"></i> Infrastructure & Support
+            </h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Connection Type:</strong> Fiber Optic</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Support Channels:</strong> Phone, Chat, Email</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Activation Time:</strong> 24 Hours</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Cities Covered:</strong> 50+ Across India</span>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+                    <i class="fas fa-check-circle" style="color: #e60000; font-size: 18px; margin-top: 2px; flex-shrink: 0;"></i>
+                    <span><strong>Free Router Upgrade:</strong> WiFi 6</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="about-cta">
+    <div class="cta-content">
+        <h2>Ready to Experience These Features?</h2>
+        <p>Get started with FiberNet and enjoy premium fiber connectivity</p>
+        <div class="cta-buttons">
+            <button class="cta-btn primary" onclick="window.location.href='plans.html'">View Plans</button>
+            <button class="cta-btn secondary" onclick="window.location.href='index.html#contact'">Contact Us</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Logo Section -->
+        <div class="footer-brand">
+           <a href="index.html" class="logo">
+                <img src="logo.webp" alt="FiberNet Logo">
+            </a>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <button class="footer-btn primary">
+                New Connection
+            </button>
+            <div class="footer-actions">
+                <button>Pay Bill</button>
+                <button>Login</button>
+            </div>
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+            <a href="#">Plans in Bengaluru</a>
+            <a href="#">Plans in Chennai</a>
+            <a href="#">Plans in Hyderabad</a>
+            <a href="#">Plans in Delhi</a>
+            <a href="#">Plans in Coimbatore</a>
+            <a href="#">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+            <a href="#">WiFi in Bengaluru</a>
+            <a href="#">WiFi in Chennai</a>
+            <a href="#">WiFi in Hyderabad</a>
+            <a href="#">WiFi in Delhi</a>
+            <a href="#">WiFi in Mumbai</a>
+            <a href="#">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Investors</a>
+            <a href="#">Awards</a>
+            <a href="#">Media Center</a>
+            <a href="#">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+            <a href="#">Chat Support</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Sitemap</a>
+            <a href="#">Refer a Friend</a>
+            <a href="#">Help Center</a>
+            <a href="#">Service Quality</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

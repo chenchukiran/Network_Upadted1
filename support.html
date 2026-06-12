@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - FiberNet Broadband Help Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        // Make sure loader is visible
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) {
+            console.error('Hamburger or navMenu not found');
+            return;
+        }
+        
+        // Toggle menu
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking links
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close when clicking mobile button
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        // Close when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+    <i class="fas fa-moon"></i>
+</button>
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="index.html#plans">Plans</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#why-us">Why Us</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="support.html" class="active">Support</a>
+        <button class="mobile-btn">Get Connection</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- Page Hero -->
+<section class="support-hero">
+    <div class="hero-content">
+        <h1>Help & Support</h1>
+        <p>We're Here to Help You 24/7</p>
+        <div class="search-box">
+            <input type="text" placeholder="Search for help...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- Section 1: Quick Contact -->
+<section class="quick-contact">
+    <div class="section-header">
+        <h2 class="section-title">Get In Touch Quickly</h2>
+        <p>Multiple ways to reach our support team</p>
+    </div>
+    <div class="contact-methods">
+        <div class="method-card">
+            <div class="method-icon">
+                <i class="fas fa-phone"></i>
+            </div>
+            <h3>Call Us</h3>
+            <p>Speak with our support team directly</p>
+            <div class="method-info">
+                <div class="info-item">
+                    <strong>Toll Free:</strong>
+                    <span>1800-123-4567</span>
+                </div>
+                <div class="info-item">
+                    <strong>Hours:</strong>
+                    <span>24/7 Available</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="method-card">
+            <div class="method-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h3>Live Chat</h3>
+            <p>Chat with our support representatives</p>
+            <div class="method-info">
+                <div class="info-item">
+                    <strong>Response Time:</strong>
+                    <span>Within 2 minutes</span>
+                </div>
+                <div class="info-item">
+                    <strong>Availability:</strong>
+                    <span>24/7 Available</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="method-card">
+            <div class="method-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <h3>Email Support</h3>
+            <p>Send your queries for detailed support</p>
+            <div class="method-info">
+                <div class="info-item">
+                    <strong>Email:</strong>
+                    <span>support@fibernet.com</span>
+                </div>
+                <div class="info-item">
+                    <strong>Response Time:</strong>
+                    <span>Within 4 hours</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="method-card">
+            <div class="method-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Mobile App</h3>
+            <p>Download our app for on-the-go support</p>
+            <div class="method-info">
+                <div class="info-item">
+                    <strong>Platform:</strong>
+                    <span>iOS & Android</span>
+                </div>
+                <div class="info-item">
+                    <strong>Features:</strong>
+                    <span>Tickets, Tracking, Chat</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Help Categories -->
+<section class="help-categories">
+    <div class="section-header">
+        <h2 class="section-title">Help Categories</h2>
+        <p>Browse solutions for common issues</p>
+    </div>
+    <div class="categories-grid">
+        <div class="category-box">
+            <div class="category-icon">
+                <i class="fas fa-wifi"></i>
+            </div>
+            <h3>Connection Issues</h3>
+            <p>Troubleshoot WiFi and connectivity problems</p>
+            <a href="#" class="view-link">View Articles <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="category-box">
+            <div class="category-icon">
+                <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3>Speed & Performance</h3>
+            <p>Optimize your connection speed</p>
+            <a href="#" class="view-link">View Articles <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="category-box">
+            <div class="category-icon">
+                <i class="fas fa-router"></i>
+            </div>
+            <h3>Router Setup</h3>
+            <p>Configure and manage your WiFi router</p>
+            <a href="404.html" class="view-link">View Articles <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="category-box">
+            <div class="category-icon">
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <h3>Billing & Plans</h3>
+            <p>Manage your account and plans</p>
+            <a href="404.html" class="view-link">View Articles <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="category-box">
+            <div class="category-icon">
+                <i class="fas fa-film"></i>
+            </div>
+            <h3>OTT Services</h3>
+            <p>Help with streaming apps and entertainment</p>
+            <a href="404.html" class="view-link">View Articles <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="category-box">
+            <div class="category-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>Security & Safety</h3>
+            <p>Secure your network and data</p>
+            <a href="404.html" class="view-link">View Articles <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Troubleshooting Guide -->
+<section class="troubleshooting">
+    <div class="section-header">
+        <h2 class="section-title">Common Issues & Solutions</h2>
+        <p>Quick fixes for the most common problems</p>
+    </div>
+    <div class="troubleshooting-container">
+        <div class="troubleshooting-item">
+            <h3><i class="fas fa-question-circle"></i> No Internet Connection</h3>
+            <div class="solution">
+                <p><strong>Step 1:</strong> Check if your modem/router is powered on</p>
+                <p><strong>Step 2:</strong> Restart your modem (wait 30 seconds before turning on)</p>
+                <p><strong>Step 3:</strong> Check the indicator lights - they should be green/blue</p>
+                <p><strong>Step 4:</strong> If lights are red, restart and wait 5 minutes</p>
+                <p><strong>Step 5:</strong> Still not working? Contact support at 1800-123-4567</p>
+            </div>
+        </div>
+
+        <div class="troubleshooting-item">
+            <h3><i class="fas fa-question-circle"></i> Slow Internet Speed</h3>
+            <div class="solution">
+                <p><strong>Step 1:</strong> Move closer to the WiFi router</p>
+                <p><strong>Step 2:</strong> Minimize interference - keep router away from microwaves and cordless phones</p>
+                <p><strong>Step 3:</strong> Disconnect unused devices from WiFi</p>
+                <p><strong>Step 4:</strong> Change WiFi channel (use WiFi analyzer app)</p>
+                <p><strong>Step 5:</strong> Run a speed test at speedtest.net and share results with support</p>
+            </div>
+        </div>
+
+        <div class="troubleshooting-item">
+            <h3><i class="fas fa-question-circle"></i> WiFi Won't Connect</h3>
+            <div class="solution">
+                <p><strong>Step 1:</strong> Check if WiFi is enabled on your device</p>
+                <p><strong>Step 2:</strong> Verify you're using the correct WiFi network name</p>
+                <p><strong>Step 3:</strong> Confirm you're entering the correct password</p>
+                <p><strong>Step 4:</strong> "Forget" the network and reconnect</p>
+                <p><strong>Step 5:</strong> Restart your device and try again</p>
+            </div>
+        </div>
+
+        <div class="troubleshooting-item">
+            <h3><i class="fas fa-question-circle"></i> Unable to Pay Bill Online</h3>
+            <div class="solution">
+                <p><strong>Step 1:</strong> Clear your browser cache and cookies</p>
+                <p><strong>Step 2:</strong> Try using a different browser (Chrome, Firefox, Safari)</p>
+                <p><strong>Step 3:</strong> Check if your card/account is active</p>
+                <p><strong>Step 4:</strong> Ensure you have JavaScript enabled</p>
+                <p><strong>Step 5:</strong> Contact support for manual payment assistance</p>
+            </div>
+        </div>
+
+        <div class="troubleshooting-item">
+            <h3><i class="fas fa-question-circle"></i> OTT Apps Not Working</h3>
+            <div class="solution">
+                <p><strong>Step 1:</strong> Check your internet connection</p>
+                <p><strong>Step 2:</strong> Update the app to the latest version</p>
+                <p><strong>Step 3:</strong> Clear app cache (Settings → Apps → Clear Cache)</p>
+                <p><strong>Step 4:</strong> Logout and login again</p>
+                <p><strong>Step 5:</strong> Reinstall the app if issues persist</p>
+            </div>
+        </div>
+
+        <div class="troubleshooting-item">
+            <h3><i class="fas fa-question-circle"></i> Multiple Disconnect Issues</h3>
+            <div class="solution">
+                <p><strong>Step 1:</strong> Check the router temperature - ensure it's not overheating</p>
+                <p><strong>Step 2:</strong> Update router firmware from admin panel</p>
+                <p><strong>Step 3:</strong> Change WiFi encryption from WEP to WPA2/WPA3</p>
+                <p><strong>Step 4:</strong> Reduce the number of connected devices</p>
+                <p><strong>Step 5:</strong> Request technician visit for line stability check</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Knowledge Base -->
+<section class="knowledge-base">
+    <div class="section-header">
+        <h2 class="section-title">Knowledge Base</h2>
+        <p>Comprehensive guides and documentation</p>
+    </div>
+    <div class="articles-grid">
+        <div class="article-card">
+            <span class="article-category">Setup Guide</span>
+            <h3>Getting Started with FiberNet</h3>
+            <p>A complete guide to activate your FiberNet connection and optimize your setup for best performance.</p>
+            <div class="article-meta">
+                <span><i class="fas fa-clock"></i> 5 min read</span>
+                <a href="404.html">Read More</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <span class="article-category">WiFi Optimization</span>
+            <h3>Maximize Your WiFi Coverage</h3>
+            <p>Learn positioning tips, band selection, and configuration tricks to get the best WiFi signal throughout your home.</p>
+            <div class="article-meta">
+                <span><i class="fas fa-clock"></i> 7 min read</span>
+                <a href="404.html">Read More</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <span class="article-category">Security</span>
+            <h3>Secure Your Network</h3>
+            <p>Essential security measures to protect your WiFi network from unauthorized access and cyber threats.</p>
+            <div class="article-meta">
+                <span><i class="fas fa-clock"></i> 6 min read</span>
+                <a href="404.html">Read More</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <span class="article-category">Billing</span>
+            <h3>Understanding Your Bill</h3>
+            <p>Detailed breakdown of charges, taxes, and how to manage your payment methods for FiberNet services.</p>
+            <div class="article-meta">
+                <span><i class="fas fa-clock"></i> 4 min read</span>
+                <a href="404.html">Read More</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <span class="article-category">Mobile App</span>
+            <h3>FiberNet Mobile App Guide</h3>
+            <p>Complete walkthrough of our mobile app features for managing account, paying bills, and tracking issues.</p>
+            <div class="article-meta">
+                <span><i class="fas fa-clock"></i> 8 min read</span>
+                <a href="404.html">Read More</a>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <span class="article-category">Upgrades</span>
+            <h3>Plan Upgrade & Downgrade</h3>
+            <p>How to upgrade to a faster plan or downgrade, along with any applicable charges and benefits.</p>
+            <div class="article-meta">
+                <span><i class="fas fa-clock"></i> 3 min read</span>
+                <a href="404.html">Read More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: Support Status -->
+<section class="support-status">
+    <div class="section-header">
+        <h2 class="section-title">Service Status</h2>
+        <p>Check current system status and known issues</p>
+    </div>
+    <div class="status-container">
+        <div class="status-card operational">
+            <div class="status-icon">
+                <i class="fas fa-circle"></i>
+            </div>
+            <h3>All Services</h3>
+            <p>Operational</p>
+            <span class="status-badge">Operational</span>
+        </div>
+        <div class="status-card operational">
+            <div class="status-icon">
+                <i class="fas fa-circle"></i>
+            </div>
+            <h3>Website</h3>
+            <p>Fully Operational</p>
+            <span class="status-badge">Operational</span>
+        </div>
+        <div class="status-card operational">
+            <div class="status-icon">
+                <i class="fas fa-circle"></i>
+            </div>
+            <h3>Billing Portal</h3>
+            <p>Working Normally</p>
+            <span class="status-badge">Operational</span>
+        </div>
+        <div class="status-card operational">
+            <div class="status-icon">
+                <i class="fas fa-circle"></i>
+            </div>
+            <h3>Mobile App</h3>
+            <p>No Issues</p>
+            <span class="status-badge">Operational</span>
+        </div>
+    </div>
+    <div class="known-issues">
+        <h3>No Known Issues</h3>
+        <p>✓ All systems running normally • Network uptime: 99.9% • Performance: Optimal</p>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="support-cta">
+    <div class="cta-content">
+        <h2>Still Need Help?</h2>
+        <p>Our support team is always ready to assist you</p>
+        <div class="cta-buttons">
+            <button class="cta-btn primary" onclick="alert('Chat support opened')">Start Live Chat</button>
+            <button class="cta-btn secondary" onclick="alert('Contact form opened')">Email Us</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Logo Section -->
+        <div class="footer-brand">
+           <a href="index.html" class="logo">
+                <img src="logo.webp" alt="FiberNet Logo">
+            </a>
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+                <a href="404.html"><i class="fab fa-instagram"></i></a>
+                <a href="404.html"><i class="fab fa-youtube"></i></a>
+            </div>
+            <button class="footer-btn primary">
+                New Connection
+            </button>
+            <div class="footer-actions">
+                <button>Pay Bill</button>
+                <button>Login</button>
+            </div>
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+            <a href="404.html">Plans in Bengaluru</a>
+            <a href="404.html">Plans in Chennai</a>
+            <a href="404.html">Plans in Hyderabad</a>
+            <a href="404.html">Plans in Delhi</a>
+            <a href="404.html">Plans in Coimbatore</a>
+            <a href="404.html">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+            <a href="404.html">WiFi in Bengaluru</a>
+            <a href="404.html">WiFi in Chennai</a>
+            <a href="404.html">WiFi in Hyderabad</a>
+            <a href="404.html">WiFi in Delhi</a>
+            <a href="404.html">WiFi in Mumbai</a>
+            <a href="404.html">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+            <a href="404.html">About Us</a>
+            <a href="404.html">Careers</a>
+            <a href="404.html">Investors</a>
+            <a href="404.html">Awards</a>
+            <a href="404.html">Media Center</a>
+            <a href="404.html">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+            <a href="404.html">Chat Support</a>
+            <a href="404.html">Contact Us</a>
+            <a href="404.html">Sitemap</a>
+            <a href="404.html">Refer a Friend</a>
+            <a href="404.html">Help Center</a>
+            <a href="404.html">Service Quality</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

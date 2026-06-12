@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About FiberNet - Premium Fiber Internet Provider</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        // Make sure loader is visible
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) {
+            console.error('Hamburger or navMenu not found');
+            return;
+        }
+        
+        // Toggle menu
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking links
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close when clicking mobile button
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        // Close when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="index.html#plans">Plans</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#why-us">Why Us</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#contact">Contact</a>
+        <button class="mobile-btn">Get Connection</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- Page Hero -->
+<section class="about-hero">
+    <div class="hero-content">
+        <h1>About FiberNet</h1>
+        <p>Delivering Excellence in Fiber Connectivity Since 2010</p>
+    </div>
+</section>
+
+<!-- Section 1: Company Overview -->
+<section class="company-overview">
+    <div class="section-header">
+        <h2 class="section-title">Our Story</h2>
+        <p>From a vision to revolutionizing internet connectivity in India</p>
+    </div>
+    <div class="overview-grid">
+        <div class="overview-card">
+            <div class="overview-number">1</div>
+            <h3>Founded with Purpose</h3>
+            <p>FiberNet was established in 2010 with a mission to provide high-speed, reliable internet connectivity to every household in India. Starting from a small office, we've grown exponentially.</p>
+        </div>
+        <div class="overview-card">
+            <div class="overview-number">2</div>
+            <h3>Nationwide Expansion</h3>
+            <p>Today, we operate in 50+ cities across India, serving over 2 million satisfied customers. Our commitment to quality and customer satisfaction has made us a trusted name in the industry.</p>
+        </div>
+        <div class="overview-card">
+            <div class="overview-number">3</div>
+            <h3>Continuous Innovation</h3>
+            <p>We constantly invest in cutting-edge technology and infrastructure to ensure our customers receive the fastest and most reliable internet connection available.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Mission & Values -->
+<section class="mission-values">
+    <div class="section-header">
+        <h2 class="section-title">Our Mission & Values</h2>
+        <p>What drives us every day</p>
+    </div>
+    <div class="values-container">
+        <div class="mission-box">
+            <h3>Our Mission</h3>
+            <p>"To connect India with world-class fiber broadband technology, empowering individuals and businesses to achieve their digital dreams."</p>
+            <div class="mission-highlight">
+                <i class="fas fa-lightbulb"></i>
+                <span>Transforming lives through connectivity</span>
+            </div>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h4>Customer First</h4>
+                <p>Every decision we make is centered around customer satisfaction and value.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h4>Innovation</h4>
+                <p>We embrace cutting-edge technology to deliver superior service.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h4>Integrity</h4>
+                <p>Transparency and honesty form the foundation of our business.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-earth-asia"></i>
+                </div>
+                <h4>Sustainability</h4>
+                <p>We're committed to environmental responsibility in our operations.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Community</h4>
+                <p>Building strong relationships with our customers and communities.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h4>Excellence</h4>
+                <p>We never settle for anything less than the best quality.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Journey Timeline -->
+<section class="timeline-section">
+    <div class="section-header">
+        <h2 class="section-title">Our Journey</h2>
+        <p>Milestones in FiberNet's growth and success</p>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-date">2010</div>
+            <div class="timeline-content">
+                <h3>The Beginning</h3>
+                <p>FiberNet launches with a vision to revolutionize internet connectivity. Started operations in Mumbai with 100 subscribers.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2013</div>
+            <div class="timeline-content">
+                <h3>First Expansion</h3>
+                <p>Expanded to 5 major cities and reached 50,000 customers. Introduced our signature 100 Mbps plans.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2015</div>
+            <div class="timeline-content">
+                <h3>Technology Upgrade</h3>
+                <p>Deployed fiber infrastructure across 15 cities. Achieved 99.9% network uptime reliability.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2018</div>
+            <div class="timeline-content">
+                <h3>1 Million Customers</h3>
+                <p>Reached 1 million satisfied customers milestone. Introduced 1 Gbps ultra-fast plans and premium OTT bundle.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2021</div>
+            <div class="timeline-content">
+                <h3>National Presence</h3>
+                <p>Expanded to 35 cities. Launched next-gen WiFi 6 routers and advanced security features.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2024</div>
+            <div class="timeline-content">
+                <h3>2 Million+ Customers</h3>
+                <p>Now serving 50+ cities with over 2 million customers. Recognized as India's most trusted fiber provider.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Awards & Recognition -->
+<section class="awards-section">
+    <div class="section-header">
+        <h2 class="section-title">Awards & Recognition</h2>
+        <p>Industry recognition for our commitment to excellence</p>
+    </div>
+    <div class="awards-grid">
+        <div class="award-card">
+            <div class="award-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h3>Best Internet Provider Award</h3>
+            <p>Indian Telecom Association - 2023</p>
+            <span class="award-year">2023</span>
+        </div>
+        <div class="award-card">
+            <div class="award-icon">
+                <i class="fas fa-star"></i>
+            </div>
+            <h3>Customer Choice Award</h3>
+            <p>Tech Excellence Forum - 2023</p>
+            <span class="award-year">2023</span>
+        </div>
+        <div class="award-card">
+            <div class="award-icon">
+                <i class="fas fa-medal"></i>
+            </div>
+            <h3>Innovation Excellence</h3>
+            <p>Digital India Summit - 2022</p>
+            <span class="award-year">2022</span>
+        </div>
+        <div class="award-card">
+            <div class="award-icon">
+                <i class="fas fa-award"></i>
+            </div>
+            <h3>Most Reliable Network</h3>
+            <p>Broadband India Association - 2022</p>
+            <span class="award-year">2022</span>
+        </div>
+        <div class="award-card">
+            <div class="award-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3>Best Customer Service</h3>
+            <p>India Customer Service Award - 2021</p>
+            <span class="award-year">2021</span>
+        </div>
+        <div class="award-card">
+            <div class="award-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Green Technology Award</h3>
+            <p>Sustainable India Foundation - 2021</p>
+            <span class="award-year">2021</span>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: Team & Leadership -->
+<section class="team-section">
+    <div class="section-header">
+        <h2 class="section-title">Our Leadership Team</h2>
+        <p>Experienced professionals driving FiberNet's vision</p>
+    </div>
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-image">
+                <img src="https://i.pravatar.cc/300?img=10" alt="Team Member">
+            </div>
+            <h3>Rajesh Kumar</h3>
+            <p class="position">Founder & CEO</p>
+            <p class="bio">Visionary leader with 25+ years in telecommunications. Pioneered fiber internet in India.</p>
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-linkedin"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-image">
+                <img src="https://i.pravatar.cc/300?img=11" alt="Team Member">
+            </div>
+            <h3>Priya Sharma</h3>
+            <p class="position">Chief Technology Officer</p>
+            <p class="bio">Tech innovator with expertise in fiber infrastructure and network optimization.</p>
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-linkedin"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-image">
+                <img src="https://i.pravatar.cc/300?img=12" alt="Team Member">
+            </div>
+            <h3>Arjun Singh</h3>
+            <p class="position">Chief Operating Officer</p>
+            <p class="bio">Operations expert ensuring seamless service delivery across all cities.</p>
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-linkedin"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-image">
+                <img src="https://i.pravatar.cc/300?img=13" alt="Team Member">
+            </div>
+            <h3>Neha Patel</h3>
+            <p class="position">Head of Customer Relations</p>
+            <p class="bio">Customer-first advocate committed to exceptional service experience.</p>
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-linkedin"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="about-cta">
+    <div class="cta-content">
+        <h2>Ready to Experience FiberNet?</h2>
+        <p>Join millions of satisfied customers enjoying premium fiber connectivity</p>
+        <div class="cta-buttons">
+            <button class="cta-btn primary" onclick="window.location.href='index.html#plans'">View Plans</button>
+            <button class="cta-btn secondary" onclick="window.location.href='index.html#contact'">Contact Us</button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Logo Section -->
+        <div class="footer-brand">
+           <a href="index.html" class="logo">
+                <img src="logo.webp" alt="FiberNet Logo">
+            </a>
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+                <a href="404.html"><i class="fab fa-instagram"></i></a>
+                <a href="404.html"><i class="fab fa-youtube"></i></a>
+            </div>
+            <button class="footer-btn primary">
+                New Connection
+            </button>
+            <div class="footer-actions">
+                <button>Pay Bill</button>
+                <button>Login</button>
+            </div>
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+            <a href="404.html">Plans in Bengaluru</a>
+            <a href="404.html">Plans in Chennai</a>
+            <a href="404.html">Plans in Hyderabad</a>
+            <a href="404.html">Plans in Delhi</a>
+            <a href="404.html">Plans in Coimbatore</a>
+            <a href="404.html">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+            <a href="404.html">WiFi in Bengaluru</a>
+            <a href="404.html">WiFi in Chennai</a>
+            <a href="404.html">WiFi in Hyderabad</a>
+            <a href="404.html">WiFi in Delhi</a>
+            <a href="404.html">WiFi in Mumbai</a>
+            <a href="404.html">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+            <a href="404.html">About Us</a>
+            <a href="404.html">Careers</a>
+            <a href="404.html">Investors</a>
+            <a href="404.html">Awards</a>
+            <a href="404.html">Media Center</a>
+            <a href="404.html">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+            <a href="404.html">Chat Support</a>
+            <a href="404.html">Contact Us</a>
+            <a href="404.html">Sitemap</a>
+            <a href="404.html">Refer a Friend</a>
+            <a href="404.html">Help Center</a>
+            <a href="404.html">Service Quality</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

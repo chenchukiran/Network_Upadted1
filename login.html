@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FiberNet - Fast Fiber Broadband</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) return;
+        
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+
+    <style>
+        /* Login Section */
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #8B0000 0%,
+        #c1121f 30%,
+        #e63946 60%,
+        #ff4d4d 100%
+    );
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated Background Glow */
+.login-section::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -150px;
+    left: -150px;
+    filter: blur(80px);
+    animation: floatGlow 8s ease-in-out infinite;
+}
+
+.login-section::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    bottom: -120px;
+    right: -120px;
+    filter: blur(80px);
+    animation: floatGlow 10s ease-in-out infinite reverse;
+}
+
+@keyframes floatGlow {
+    0%,100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(30px);
+    }
+}
+
+/* Container */
+.login-container{
+    max-width:1200px;
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:30px;
+    overflow:hidden;
+    position:relative;
+    z-index:2;
+    box-shadow:0 25px 60px rgba(0,0,0,0.25);
+}
+
+/* Left Side */
+.login-info{
+    background:rgba(255,255,255,0.08);
+    color:#fff;
+    padding:60px;
+}
+
+.login-info h2{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.login-info p{
+    color:rgba(255,255,255,0.85);
+    line-height:1.8;
+}
+
+/* Right Side */
+.login-form-container{
+    background:#fff;
+    padding:50px;
+}
+
+/* Mobile */
+@media(max-width:991px){
+    .login-container{
+        grid-template-columns:1fr;
+    }
+
+    .login-info{
+        padding:40px 30px;
+    }
+
+    .login-form-container{
+        padding:35px 25px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="index.html#plans">Plans</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="signup.html">Sign Up</a>
+        <button class="mobile-btn">Get Connection</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- Login Section -->
+<section class="login-section">
+    <div class="login-container">
+        <!-- Left Side - Information -->
+        <div class="login-info">
+            <div class="login-info-content">
+                <h2>Welcome Back!</h2>
+                <p>Access your FiberNet account to manage your services, view bills, and more.</p>
+                
+                <div class="info-features">
+                    <div class="info-feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Fast Speeds</span>
+                    </div>
+                    <div class="info-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure Connection</span>
+                    </div>
+                    <div class="info-feature">
+                        <i class="fas fa-headset"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+
+                <div class="login-signup-redirect">
+                    <p>Don't have an account?</p>
+                    <a href="signup.html" class="signup-link">
+                        Sign Up Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-form-container">
+            <div class="login-form-box">
+                <div class="form-header">
+                    <h3>Login to Your Account</h3>
+                    <p>Access your FiberNet dashboard</p>
+                </div>
+
+                <!-- Role Color Selector -->
+                
+                
+                <form id="loginForm" class="login-form">
+                    <!-- Role Selection -->
+                    <div class="form-group">
+                        <label for="role">
+                            <i class="fas fa-user-tie"></i> Select Role
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="role" name="role" required onchange="changePlaceholder()">
+                                <option value="">-- Choose Role --</option>
+                                <option value="admin">Admin</option>
+                                <option value="customer">Customer</option>
+                                <option value="technician">Technician</option>
+                                <option value="support">Support Agent</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- User ID -->
+                    <div class="form-group">
+                        <label for="userId">
+                            <i class="fas fa-id-card"></i> User ID
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="userId" 
+                                name="userId" 
+                                placeholder="Enter User ID" 
+                                required
+                            >
+                            <span class="input-icon" id="userIdCheck"></span>
+                        </div>
+                        <span class="error-msg" id="userIdError"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="loginPassword" 
+                                name="password" 
+                                placeholder="Enter Password" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" id="togglePassword" title="Show/Hide">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="passwordError"></span>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember" id="remember">
+                            <span>Remember me for 30 days</span>
+                        </label>
+                        <a href="404.html" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="login-btn-primary">
+                        <span class="btn-text"><i class="fas fa-sign-in-alt"></i> Login Securely</span>
+                        <span class="btn-loader" id="btnLoader" style="display:none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+
+                    <!-- Button Container with Signup Link -->
+                    <div class="button-container">
+                        <a href="signup.html" class="signup-btn">
+                            <i class="fas fa-user-plus"></i> Sign Up Now
+                        </a>
+                    </div>
+
+                    <!-- Social Login -->
+                    <div class="divider">Or continue with</div>
+
+<div class="social-login">
+    <button type="button" class="social-btn google-btn"
+        title="Login with Google"
+        onclick="window.location.href='404.html'">
+        <i class="fab fa-google"></i>
+    </button>
+
+    <button type="button" class="social-btn facebook-btn"
+        title="Login with Facebook"
+        onclick="window.location.href='404.html'">
+        <i class="fab fa-facebook"></i>
+    </button>
+</div>
+
+                    <!-- Terms -->
+                    <p class="form-terms">
+                        By logging in, you agree to our <a href="404.html">Terms of Service</a> and <a href="404.html">Privacy Policy</a>
+                    </p>
+                </form>
+
+                <!-- Success Message -->
+                <div id="successMsg" class="success-msg-box" style="display:none;">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Login Successful!</h4>
+                        <p>Redirecting to your dashboard...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Logo Section -->
+        <div class="footer-brand">
+
+           <a href="index.html" class="logo">
+    <img src="logo.webp" alt="FiberNet Logo">
+                
+            </a>
+
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+                <a href="404.html"><i class="fab fa-instagram"></i></a>
+                <a href="404.html"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <button class="footer-btn primary" onclick="window.location.href='404.html'">
+    New Connection
+</button>
+
+            <div class="footer-actions">
+                <button onclick="window.location.href='404.html'">Pay Bill</button>
+                <button onclick="window.location.href='404.html'">Login</button>
+            </div>
+
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+
+            <a href="404.html">Plans in Bengaluru</a>
+            <a href="404.html">Plans in Chennai</a>
+            <a href="404.html">Plans in Hyderabad</a>
+            <a href="404.html">Plans in Delhi</a>
+            <a href="404.html">Plans in Coimbatore</a>
+            <a href="404.html">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+
+            <a href="404.html">WiFi in Bengaluru</a>
+            <a href="404.html">WiFi in Chennai</a>
+            <a href="404.html">WiFi in Hyderabad</a>
+            <a href="404.html">WiFi in Delhi</a>
+            <a href="404.html">WiFi in Mumbai</a>
+            <a href="404.html">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+
+            <a href="404.html">About Us</a>
+            <a href="404.html">Careers</a>
+            <a href="404.html">Investors</a>
+            <a href="404.html">Awards</a>
+            <a href="404.html">Media Center</a>
+            <a href="404.html">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+
+            <a href="404.html">Chat Support</a>
+            <a href="404.html">Contact Us</a>
+            <a href="404.html">Sitemap</a>
+            <a href="404.html">Refer a Friend</a>
+            <a href="404.html">Help Center</a>
+            <a href="404.html">Service Quality</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+<script>
+    // Dark mode
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
+
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+        htmlElement.classList.add('dark-mode');
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark-mode');
+            const theme = htmlElement.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        });
+    }
+
+    // Role-based placeholder update
+    function changePlaceholder() {
+        const role = document.getElementById('role').value;
+        const userIdInput = document.getElementById('userId');
+        const placeholders = {
+            'admin': 'Enter Admin ID (e.g., ADM001)',
+            'customer': 'Enter Customer ID (e.g., CUST001)',
+            'technician': 'Enter Technician ID (e.g., TECH001)',
+            'support': 'Enter Support Agent ID (e.g., SUP001)'
+        };
+        userIdInput.placeholder = placeholders[role] || 'Enter User ID';
+    }
+
+    // Color Theme Selector
+    const colorBtns = document.querySelectorAll('.color-btn');
+    const colorMap = {
+        'red': { primary: '#e60000', dark: '#cc0000', light: '#ff5555' },
+        'blue': { primary: '#2563eb', dark: '#1d4ed8', light: '#60a5fa' },
+        'green': { primary: '#16a34a', dark: '#15803d', light: '#4ade80' },
+        'purple': { primary: '#a855f7', dark: '#9333ea', light: '#d8b4fe' },
+        'default': { primary: '#e60000', dark: '#cc0000', light: '#ff5555' }
+    };
+
+    colorBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const color = this.getAttribute('data-color');
+            
+            // Update active state
+            colorBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            // Apply theme colors
+            const colors = colorMap[color];
+            document.documentElement.style.setProperty('--primary-color', colors.primary);
+            document.documentElement.style.setProperty('--primary-dark', colors.dark);
+            
+            // Update buttons
+            const loginBtn = document.querySelector('.login-btn-primary');
+            if (loginBtn) {
+                loginBtn.style.background = colors.primary;
+            }
+
+            // Save preference
+            localStorage.setItem('selectedColor', color);
+        });
+    });
+
+    // Load saved color preference
+    window.addEventListener('load', function() {
+        const savedColor = localStorage.getItem('selectedColor') || 'default';
+        const colorBtn = document.querySelector(`[data-color="${savedColor}"]`);
+        if (colorBtn) {
+            colorBtn.click();
+        }
+    });
+
+    // Login Form Handling with Validation
+    const loginForm = document.getElementById('loginForm');
+    const roleSelect = document.getElementById('role');
+    const userIdInput = document.getElementById('userId');
+    const passwordInput = document.getElementById('loginPassword');
+    const togglePassword = document.getElementById('togglePassword');
+    const successMsg = document.getElementById('successMsg');
+    const btnLoader = document.getElementById('btnLoader');
+    const btnText = document.querySelector('.btn-text');
+    const rememberCheckbox = document.getElementById('remember');
+
+    // Toggle password visibility
+    if (togglePassword) {
+        togglePassword.addEventListener('click', function(e) {
+            e.preventDefault();
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+    }
+
+    // Real-time User ID validation
+    if (userIdInput) {
+        userIdInput.addEventListener('blur', function() {
+            const userIdError = document.getElementById('userIdError');
+            const userIdCheck = document.getElementById('userIdCheck');
+            const userId = this.value.trim();
+            const role = roleSelect.value;
+
+            if (role === '') {
+                userIdError.textContent = 'Please select a role first';
+                userIdError.style.display = 'block';
+                userIdCheck.innerHTML = '';
+                this.classList.remove('valid', 'invalid');
+            } else if (userId === '') {
+                userIdError.textContent = 'User ID is required';
+                userIdError.style.display = 'block';
+                userIdCheck.innerHTML = '';
+                this.classList.remove('valid', 'invalid');
+            } else if (userId.length < 3) {
+                userIdError.textContent = 'User ID must be at least 3 characters';
+                userIdError.style.display = 'block';
+                userIdCheck.innerHTML = '<i class="fas fa-times-circle"></i>';
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+            } else {
+                userIdError.style.display = 'none';
+                userIdCheck.innerHTML = '<i class="fas fa-check-circle"></i>';
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+            }
+        });
+
+        userIdInput.addEventListener('focus', function() {
+            document.getElementById('userIdError').style.display = 'none';
+        });
+    }
+
+    // Password validation
+    if (passwordInput) {
+        passwordInput.addEventListener('blur', function() {
+            const passwordError = document.getElementById('passwordError');
+
+            if (this.value === '') {
+                passwordError.textContent = 'Password is required';
+                passwordError.style.display = 'block';
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+            } else if (this.value.length < 4) {
+                passwordError.textContent = 'Password must be at least 4 characters';
+                passwordError.style.display = 'block';
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+            } else {
+                passwordError.style.display = 'none';
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+            }
+        });
+
+        passwordInput.addEventListener('focus', function() {
+            document.getElementById('passwordError').style.display = 'none';
+        });
+    }
+
+    // Role validation
+    if (roleSelect) {
+        roleSelect.addEventListener('change', function() {
+            if (this.value === '') {
+                this.classList.add('invalid');
+                this.classList.remove('valid');
+            } else {
+                this.classList.add('valid');
+                this.classList.remove('invalid');
+                changePlaceholder();
+            }
+        });
+    }
+
+    // Form submission with validation
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const role = roleSelect.value;
+            const userId = userIdInput.value.trim();
+            const password = passwordInput.value;
+
+            // Validate role
+            if (!role) {
+                alert('Please select a role');
+                roleSelect.focus();
+                return;
+            }
+
+            // Validate User ID
+            if (!userId || userId.length < 3) {
+                document.getElementById('userIdError').textContent = 'Please enter a valid User ID';
+                document.getElementById('userIdError').style.display = 'block';
+                userIdInput.focus();
+                return;
+            }
+
+            // Validate password
+            if (!password || password.length < 4) {
+                document.getElementById('passwordError').textContent = 'Please enter a valid password';
+                document.getElementById('passwordError').style.display = 'block';
+                passwordInput.focus();
+                return;
+            }
+
+            // Show loading state
+            loginForm.style.display = 'none';
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+
+            // Simulate login
+            setTimeout(() => {
+                loginForm.style.display = 'block';
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                
+                successMsg.style.display = 'flex';
+
+                // Store login data
+                localStorage.setItem('userRole', role);
+                localStorage.setItem('userId', userId);
+                if (rememberCheckbox.checked) {
+                    localStorage.setItem('rememberedUserId', userId);
+                }
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            }, 1500);
+        });
+    }
+
+    // Load remembered User ID
+    window.addEventListener('load', function() {
+        const rememberedUserId = localStorage.getItem('rememberedUserId');
+        if (rememberedUserId && userIdInput) {
+            userIdInput.value = rememberedUserId;
+            rememberCheckbox.checked = true;
+        }
+    });
+</script>
+</body>
+</html>

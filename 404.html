@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | FiberNet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script - MUST BE IN HEAD -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) return;
+        
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+
+    <style>
+        /* 404 Page Specific Styles */
+        .error-404 {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(248,250,252,.95) 0%, rgba(230,0,0,.03) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-404::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(230,0,0,.12), transparent);
+            top: -200px;
+            right: -200px;
+            filter: blur(120px);
+            pointer-events: none;
+        }
+
+        .error-404::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230,0,0,.08), transparent);
+            bottom: -100px;
+            left: -100px;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+       .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    gap: 30px;
+}
+        .error-content {
+            text-align: left;
+        }
+
+        .error-animation {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(230,0,0,.15), rgba(230,0,0,.08));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #e60000;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+            border: 2px solid rgba(230,0,0,.2);
+        }
+
+        .error-code {
+            font-size: 120px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #e60000, #cc0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 10px 0;
+            line-height: 1;
+            animation: slideInUp 0.8s ease;
+        }
+
+        .error-title {
+            font-size: 42px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            animation: slideInUp 0.8s ease 0.1s both;
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: slideInUp 0.8s ease 0.2s both;
+        }
+
+        .error-suggestions {
+            margin-bottom: 40px;
+            animation: slideInUp 0.8s ease 0.3s both;
+        }
+
+        .error-suggestions h3 {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .suggestion-card {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid rgba(230,0,0,.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #666;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+        }
+
+        .suggestion-card:hover {
+            border-color: #e60000;
+            background: linear-gradient(135deg, rgba(230,0,0,.05), rgba(230,0,0,.02));
+            color: #e60000;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(230,0,0,.15);
+        }
+
+        .suggestion-card i {
+            font-size: 24px;
+        }
+
+        .suggestion-card span {
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .error-cta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            animation: slideInUp 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(230,0,0,.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e60000, #cc0000);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #cc0000, #990000);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230,0,0,.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #e60000;
+            border: 2px solid #e60000;
+        }
+
+        .btn-secondary:hover {
+            background: #e60000;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230,0,0,.3);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px);
+        }
+
+        .error-footer-text {
+            font-size: 14px;
+            color: #999;
+            animation: slideInUp 0.8s ease 0.5s both;
+        }
+
+        .error-footer-text a {
+            color: #e60000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .error-footer-text a:hover {
+            color: #cc0000;
+            text-decoration: underline;
+        }
+
+        .error-illustration {
+            text-align: center;
+            animation: slideInUp 0.8s ease 0.2s both;
+        }
+
+        .illustration-box {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(230,0,0,.12), rgba(230,0,0,.05));
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border: 2px solid rgba(230,0,0,.15);
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .illustration-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(230,0,0,.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        .illustration-box i {
+            font-size: 100px;
+            color: #e60000;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .status-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #e60000;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .error-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .error-code {
+                font-size: 80px;
+            }
+
+            .error-title {
+                font-size: 32px;
+            }
+
+            .error-content {
+                text-align: center;
+            }
+
+            .error-animation,
+            .error-illustration {
+                margin: 0 auto;
+            }
+
+            .suggestion-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .error-cta {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .error-404 {
+                padding: 30px 15px;
+                min-height: auto;
+                padding-top: 80px;
+                padding-bottom: 60px;
+            }
+
+            .error-code {
+                font-size: 60px;
+            }
+
+            .error-title {
+                font-size: 24px;
+            }
+
+            .error-message {
+                font-size: 14px;
+            }
+
+            .error-animation {
+                width: 100px;
+                height: 100px;
+                font-size: 50px;
+            }
+
+            .illustration-box {
+                width: 250px;
+                height: 250px;
+            }
+
+            .illustration-box i {
+                font-size: 80px;
+            }
+
+            .btn {
+                padding: 14px 24px;
+                font-size: 14px;
+            }
+
+            .suggestion-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 48px;
+            }
+
+            .error-title {
+                font-size: 20px;
+            }
+
+            .error-message {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .suggestion-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .suggestion-card {
+                padding: 15px;
+                font-size: 12px;
+            }
+
+            .suggestion-card i {
+                font-size: 20px;
+            }
+
+            .illustration-box {
+                width: 200px;
+                height: 200px;
+            }
+
+            .illustration-box i {
+                font-size: 60px;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 13px;
+                gap: 8px;
+            }
+
+            .error-animation {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="plans.html">Plans</a>
+        <a href="features.html">Features</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <button class="mobile-btn" onclick="window.location.href='login.html'">Get Connection</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn" onclick="window.location.href='login.html'">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- 404 Section -->
+<section class="error-404">
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-animation">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h1 class="error-code">404</h1>
+            <h2 class="error-title">Oops! Page Not Found</h2>
+            <p class="error-message">
+                We're sorry, but the page you're looking for doesn't exist or has been moved. Don't worry, we're here to help get you back on track!
+            </p>
+            
+            <div class="error-suggestions">
+                <h3>What would you like to do?</h3>
+                <div class="suggestion-grid">
+                    <a href="index.html" class="suggestion-card">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="plans.html" class="suggestion-card">
+                        <i class="fas fa-tag"></i>
+                        <span>Plans</span>
+                    </a>
+                    <a href="features.html" class="suggestion-card">
+                        <i class="fas fa-star"></i>
+                        <span>Features</span>
+                    </a>
+                    <a href="contact.html" class="suggestion-card">
+                        <i class="fas fa-headset"></i>
+                        <span>Support</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="error-cta">
+    
+    <button class="btn btn-primary"
+        onclick="document.referrer ? history.back() : window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i> Go Back
+    </button>
+
+    <a href="index.html" class="btn btn-secondary">
+        <i class="fas fa-home"></i> Go Home
+    </a>
+
+    
+
+</div>
+
+            <div class="error-footer-text">
+                <p>Still having trouble? <a href="support.html">Visit our Support Center</a> or call us at <a href="tel:1800123456">1800-123-456</a></p>
+            </div>
+        </div>
+
+        <div class="error-illustration">
+            <div class="illustration-box">
+                <i class="fas fa-wifi"></i>
+                <span class="status-text">Lost Connection?</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Logo Section -->
+        <div class="footer-brand">
+           <a href="index.html" class="logo">
+                <img src="logo.webp" alt="FiberNet Logo">
+            </a>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <button class="footer-btn primary">
+                New Connection
+            </button>
+            <div class="footer-actions">
+                <button>Pay Bill</button>
+                <button>Login</button>
+            </div>
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+            <a href="#">Plans in Bengaluru</a>
+            <a href="#">Plans in Chennai</a>
+            <a href="#">Plans in Hyderabad</a>
+            <a href="#">Plans in Delhi</a>
+            <a href="#">Plans in Coimbatore</a>
+            <a href="#">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+            <a href="#">WiFi in Bengaluru</a>
+            <a href="#">WiFi in Chennai</a>
+            <a href="#">WiFi in Hyderabad</a>
+            <a href="#">WiFi in Delhi</a>
+            <a href="#">WiFi in Mumbai</a>
+            <a href="#">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Investors</a>
+            <a href="#">Awards</a>
+            <a href="#">Media Center</a>
+            <a href="#">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+            <a href="#">Chat Support</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Sitemap</a>
+            <a href="#">Refer a Friend</a>
+            <a href="#">Help Center</a>
+            <a href="#">Service Quality</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+        htmlElement.classList.add('dark-mode');
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark-mode');
+            const theme = htmlElement.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        });
+    }
+</script>
+</body>
+</html>

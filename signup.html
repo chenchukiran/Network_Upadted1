@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | FiberNet - Join Today</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Inline Loader Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader');
+        const percentage = document.getElementById('percentage');
+        const progress = document.querySelector('.progress');
+        
+        if (!loader || !percentage || !progress) return;
+        
+        loader.style.display = 'flex';
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        
+        let prog = 0;
+        const timer = setInterval(() => {
+            prog = Math.min(prog + Math.random() * 20, 90);
+            percentage.textContent = Math.floor(prog) + '%';
+            progress.style.width = prog + '%';
+        }, 300);
+        
+        window.addEventListener('load', () => {
+            clearInterval(timer);
+            percentage.textContent = '100%';
+            progress.style.width = '100%';
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 500);
+        });
+        
+        setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }
+        }, 8000);
+    });
+    </script>
+
+    <!-- Hamburger Menu Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (!hamburger || !navMenu) return;
+        
+        hamburger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        const mobileBtn = navMenu.querySelector('.mobile-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+
+<!-- PREMIUM ULTRA LOADER -->
+<div id="loader" class="premium-loader">
+    <div class="loader-content">
+        <div class="fiber-animation">
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+            <div class="fiber-line"></div>
+        </div>
+        <h2 class="loader-title">FiberNet</h2>
+        <p class="loader-subtitle">Initializing Premium Connection</p>
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="percentage" id="percentage">0%</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <img src="logo.webp" alt="FiberNet Logo">
+    </a>
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="index.html#plans">Plans</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="login.html">Login</a>
+        <button class="mobile-btn">Get Connection</button>
+    </nav>
+    <div class="nav-right">
+        <button class="call-btn">
+            <span class="call-icon"><i class="fas fa-phone-alt"></i></span>
+            <span class="call-text">1800-123-456</span>
+        </button>
+        <button class="desktop-btn">Get Connection</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<!-- Signup Section -->
+<section class="signup-section">
+    <div class="signup-container">
+        <!-- Left Side - Benefits -->
+        <div class="signup-benefits">
+            <div class="signup-benefits-content">
+                <h2>Join FiberNet Today!</h2>
+                <p>Get superfast fiber internet with amazing benefits</p>
+
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Lightning Fast Speeds</h4>
+                            <p>Up to 300 Mbps internet speed</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Affordable Plans</h4>
+                            <p>Starting from ₹499/month</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Premium OTT Services</h4>
+                            <p>Free access to top streaming platforms</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>24/7 Customer Support</h4>
+                            <p>Always here to help you</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-redirect">
+                    <p>Already have an account?</p>
+                    <a href="login.html" class="login-link">
+                        Login Here <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Signup Form -->
+        <div class="signup-form-container">
+            <div class="signup-form-box">
+                <div class="form-header">
+                    <h3>Create Your Account</h3>
+                    <p>Join millions enjoying FiberNet</p>
+                </div>
+
+                <form id="signupForm" class="signup-form">
+                    <!-- First Name -->
+                    <div class="form-group">
+                        <label for="fname">
+                            <i class="fas fa-user"></i> First Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fname" 
+                            name="fname" 
+                            placeholder="John" 
+                            required
+                        >
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="form-group">
+                        <label for="lname">
+                            <i class="fas fa-user"></i> Last Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="lname" 
+                            name="lname" 
+                            placeholder="Doe" 
+                            required
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="signup-email">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="email" 
+                                id="signup-email" 
+                                name="email" 
+                                placeholder="your.email@example.com" 
+                                required
+                            >
+                            <span class="input-icon" id="emailCheck"></span>
+                        </div>
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="10-digit phone number" 
+                                required
+                            >
+                            <span class="input-icon" id="phoneCheck"></span>
+                        </div>
+                        <span class="error-msg" id="phoneError"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="signup-password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="signup-password" 
+                                name="password" 
+                                placeholder="Min 8 characters" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" id="toggleSignupPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Weak</span>
+                        </div>
+                        <span class="error-msg" id="passwordError"></span>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirm-password">
+                            <i class="fas fa-lock"></i> Confirm Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="confirm-password" 
+                                name="confirm_password" 
+                                placeholder="Re-enter password" 
+                                required
+                            >
+                            <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-msg" id="confirmError"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group">
+                        <label for="address">
+                            <i class="fas fa-map-marker-alt"></i> City/Area
+                        </label>
+                        <input 
+                            type="text" 
+                            id="address" 
+                            name="address" 
+                            placeholder="Enter your city" 
+                            required
+                        >
+                    </div>
+
+                    <!-- Checkbox -->
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="signup-btn">
+                        <span class="btn-text"><i class="fas fa-user-plus"></i> Create Account</span>
+                        <span class="btn-loader" id="btnLoader" style="display:none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+
+                    <!-- Success Message -->
+                    <div id="successMsg" class="success-msg-box" style="display:none;">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Account Created!</h4>
+                            <p>Redirecting to login page...</p>
+                        </div>
+                    </div>
+                </form>
+
+                <p class="login-redirect-text">
+                    Already have an account? <a href="login.html">Login Here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Logo Section -->
+        <div class="footer-brand">
+
+           <a href="index.html" class="logo">
+    <img src="logo.webp" alt="FiberNet Logo">
+                
+            </a>
+
+            <div class="social-links">
+                <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                <a href="404.html"><i class="fab fa-twitter"></i></a>
+                <a href="404.html"><i class="fab fa-instagram"></i></a>
+                <a href="404.html"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <button class="footer-btn primary" onclick="window.location.href='404.html'">
+    New Connection
+</button>
+
+            <div class="footer-actions">
+                <button onclick="window.location.href='404.html'">Pay Bill</button>
+                <button onclick="window.location.href='404.html'">Login</button>
+            </div>
+
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h3>Broadband Plans</h3>
+
+            <a href="404.html">Plans in Bengaluru</a>
+            <a href="404.html">Plans in Chennai</a>
+            <a href="404.html">Plans in Hyderabad</a>
+            <a href="404.html">Plans in Delhi</a>
+            <a href="404.html">Plans in Coimbatore</a>
+            <a href="404.html">Plans in Jaipur</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h3>WiFi Plans</h3>
+
+            <a href="404.html">WiFi in Bengaluru</a>
+            <a href="404.html">WiFi in Chennai</a>
+            <a href="404.html">WiFi in Hyderabad</a>
+            <a href="404.html">WiFi in Delhi</a>
+            <a href="404.html">WiFi in Mumbai</a>
+            <a href="404.html">WiFi in Pune</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h3>Company</h3>
+
+            <a href="404.html">About Us</a>
+            <a href="404.html">Careers</a>
+            <a href="404.html">Investors</a>
+            <a href="404.html">Awards</a>
+            <a href="404.html">Media Center</a>
+            <a href="404.html">Partners</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-column">
+            <h3>Support</h3>
+
+            <a href="404.html">Chat Support</a>
+            <a href="404.html">Contact Us</a>
+            <a href="404.html">Sitemap</a>
+            <a href="404.html">Refer a Friend</a>
+            <a href="404.html">Help Center</a>
+            <a href="404.html">Service Quality</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FiberNet Broadband. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+<script>
+    // Dark mode
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlElement = document.documentElement;
+
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+        htmlElement.classList.add('dark-mode');
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark-mode');
+            const theme = htmlElement.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        });
+    }
+
+    // Signup Form Handling with Advanced Validation
+    const signupForm = document.getElementById('signupForm');
+    const signupPassword = document.getElementById('signup-password');
+    const confirmPassword = document.getElementById('confirm-password');
+    const toggleSignupPassword = document.getElementById('toggleSignupPassword');
+    const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+    const successMsg = document.getElementById('successMsg');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^\d{10}$/;
+
+    // Password strength checker
+    function checkPasswordStrength(password) {
+        let strength = 0;
+        if (password.length >= 8) strength++;
+        if (password.match(/[a-z]+/)) strength++;
+        if (password.match(/[A-Z]+/)) strength++;
+        if (password.match(/[0-9]+/)) strength++;
+        if (password.match(/[$@#&!]+/)) strength++;
+        return strength;
+    }
+
+    // Real-time password strength indicator
+    if (signupPassword) {
+        signupPassword.addEventListener('input', function() {
+            const strength = checkPasswordStrength(this.value);
+            const strengthBar = document.querySelector('.strength-bar');
+            const strengthText = document.querySelector('.strength-text');
+            const parent = document.getElementById('passwordStrength');
+
+            if (this.value === '') {
+                parent.style.display = 'none';
+                return;
+            }
+
+            parent.style.display = 'block';
+
+            switch (strength) {
+                case 0:
+                case 1:
+                    strengthBar.style.width = '25%';
+                    strengthBar.style.backgroundColor = '#e74c3c';
+                    strengthText.textContent = 'Weak';
+                    break;
+                case 2:
+                    strengthBar.style.width = '50%';
+                    strengthBar.style.backgroundColor = '#f39c12';
+                    strengthText.textContent = 'Fair';
+                    break;
+                case 3:
+                    strengthBar.style.width = '75%';
+                    strengthBar.style.backgroundColor = '#f1c40f';
+                    strengthText.textContent = 'Good';
+                    break;
+                case 4:
+                case 5:
+                    strengthBar.style.width = '100%';
+                    strengthBar.style.backgroundColor = '#27ae60';
+                    strengthText.textContent = 'Strong';
+                    break;
+            }
+        });
+    }
+
+    // Email validation
+    const emailInput = document.getElementById('signup-email');
+    if (emailInput) {
+        emailInput.addEventListener('blur', function() {
+            const emailError = document.getElementById('emailError');
+            const emailCheck = document.getElementById('emailCheck');
+            const email = this.value.trim();
+
+            if (email === '') {
+                emailError.textContent = 'Email is required';
+                emailError.style.display = 'block';
+                emailCheck.innerHTML = '';
+            } else if (!emailRegex.test(email)) {
+                emailError.textContent = 'Invalid email format';
+                emailError.style.display = 'block';
+                emailCheck.innerHTML = '<i class="fas fa-times-circle"></i>';
+            } else {
+                emailError.style.display = 'none';
+                emailCheck.innerHTML = '<i class="fas fa-check-circle"></i>';
+            }
+        });
+    }
+
+    // Phone validation with formatting
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        phoneInput.addEventListener('blur', function() {
+            const phoneError = document.getElementById('phoneError');
+            const phoneCheck = document.getElementById('phoneCheck');
+            const phone = this.value;
+
+            if (phone === '') {
+                phoneError.textContent = 'Phone number is required';
+                phoneError.style.display = 'block';
+                phoneCheck.innerHTML = '';
+            } else if (!phoneRegex.test(phone)) {
+                phoneError.textContent = 'Phone must be 10 digits';
+                phoneError.style.display = 'block';
+                phoneCheck.innerHTML = '<i class="fas fa-times-circle"></i>';
+            } else {
+                phoneError.style.display = 'none';
+                phoneCheck.innerHTML = '<i class="fas fa-check-circle"></i>';
+            }
+        });
+    }
+
+    // Toggle password visibility
+    if (toggleSignupPassword) {
+        toggleSignupPassword.addEventListener('click', function(e) {
+            e.preventDefault();
+            const type = signupPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            signupPassword.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+    }
+
+    if (toggleConfirmPassword) {
+        toggleConfirmPassword.addEventListener('click', function(e) {
+            e.preventDefault();
+            const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPassword.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+    }
+
+    // Real-time password match check
+    if (confirmPassword) {
+        confirmPassword.addEventListener('input', function() {
+            const confirmError = document.getElementById('confirmError');
+            if (this.value !== signupPassword.value) {
+                confirmError.textContent = 'Passwords do not match';
+                confirmError.style.display = 'block';
+            } else {
+                confirmError.style.display = 'none';
+            }
+        });
+    }
+
+    // Form submission
+    if (signupForm) {
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fname = document.getElementById('fname').value.trim();
+            const lname = document.getElementById('lname').value.trim();
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value;
+            const password = signupPassword.value;
+            const confirmPass = confirmPassword.value;
+            const address = document.getElementById('address').value.trim();
+            const terms = document.querySelector('input[name="terms"]').checked;
+
+            // Validate all fields
+            if (!fname) {
+                alert('First name is required');
+                return;
+            }
+            if (!lname) {
+                alert('Last name is required');
+                return;
+            }
+            if (!email || !emailRegex.test(email)) {
+                alert('Please enter a valid email');
+                return;
+            }
+            if (!phone || !phoneRegex.test(phone)) {
+                alert('Please enter a valid 10-digit phone number');
+                return;
+            }
+            if (!password || password.length < 8) {
+                alert('Password must be at least 8 characters');
+                return;
+            }
+            if (password !== confirmPass) {
+                alert('Passwords do not match');
+                return;
+            }
+            if (!address) {
+                alert('Please enter your city/area');
+                return;
+            }
+            if (!terms) {
+                alert('Please accept the terms and conditions');
+                return;
+            }
+
+            // Show loading state
+            const btnText = document.querySelector('.btn-text');
+            const btnLoader = document.getElementById('btnLoader');
+            
+            signupForm.style.display = 'none';
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+
+            // Simulate account creation
+            setTimeout(() => {
+                signupForm.style.display = 'block';
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                
+                successMsg.style.display = 'flex';
+
+                // Store user data
+                localStorage.setItem('signupEmail', email);
+
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }, 1500);
+        });
+    }
+</script>
+</body>
+</html>
